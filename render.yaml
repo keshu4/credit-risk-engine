@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: credit-risk-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true

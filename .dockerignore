@@ -1,0 +1,6 @@
+*
+!deploy/requirements-serve.txt
+!src/
+!models/
+**/__pycache__
+**/*.pyc

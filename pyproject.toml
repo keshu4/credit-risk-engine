@@ -1,0 +1,47 @@
+[project]
+name = "credit-risk-engine"
+version = "1.0.0"
+description = "Predicts how likely a loan applicant is to default and decides whether to approve the loan."
+readme = "README.md"
+authors = [{ name = "Krishnadeep Badbadwal" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "lightgbm>=4.5",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+train = [
+    "polars>=1.30",
+    "pyarrow>=17",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "matplotlib>=3.9",
+    "optuna>=4.0",
+    "httpx>=0.27",
+    "huggingface-hub>=0.26",
+]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+default-groups = ["train", "dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/credit_risk_engine/serving/app.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
